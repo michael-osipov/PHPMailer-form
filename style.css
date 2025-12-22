@@ -1,0 +1,155 @@
+body {
+    font-family: sans-serif;
+    background-color: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.contactForm {
+    width: 100%;
+    max-width: 700px;
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+@media (min-width: 768px) {
+    .row {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "name email"
+            "subject subject"
+            "message message"
+            "submit submit";
+    }
+
+    .col-md-6:nth-child(1) {
+        grid-area: name;
+    }
+
+    .col-md-6:nth-child(2) {
+        grid-area: email;
+    }
+
+    .col-md-12:nth-child(3) {
+        grid-area: subject;
+    }
+
+    .col-md-12:nth-child(4) {
+        grid-area: message;
+    }
+     .col-md-12:nth-child(5) {
+        grid-area: submit;
+    }
+}
+
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.label {
+    margin-bottom: 8px;
+    color: #555;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #f9f9f9;
+    font-size: 16px;
+    box-sizing: border-box; 
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #888;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+textarea.form-control {
+    resize: vertical;
+}
+
+.btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    transition: background-color 0.3s;
+}
+
+.btn-primary {
+    background-color: #333;
+    color: #fff;
+    width: 100%;
+}
+
+.btn-primary:hover {
+    background-color: #555;
+}
+
+.submitting {
+	color: #888;
+}
+
+.form-container {
+    position: relative;
+}
+
+#success-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+    border-radius: 8px;
+}
+
+#success-overlay.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.success-message p {
+    font-size: 18px;
+    color: #333;
+}
+
+#send-again-btn {
+    background-color: #333;
+    color: #fff;
+    margin-top: 20px;
+}
+
+#send-again-btn:hover {
+     background-color: #555;
+}
+

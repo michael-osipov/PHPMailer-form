@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<div class="form-container">
+		<div id="success-overlay">
+			<div class="success-message">
+				<p>Ваше сообщение успешно отправлено</p>
+				<button id="send-again-btn" class="btn">Отправить еще раз</button>
+			</div>
+		</div>
+
+		<form id="contactForm" name="contactForm" class="contactForm">
+			<div class="row">
+				<div class="col-md-6">
+					<div class="form-group">
+						<label class="label" for="name">Full Name</label>
+						<input type="text" class="form-control" name="name" id="name" placeholder="Name">
+					</div>
+				</div>
+				<div class="col-md-6"> 
+					<div class="form-group">
+						<label class="label" for="email">Email Address</label>
+						<input type="email" class="form-control" name="email" id="email" placeholder="Email">
+					</div>
+				</div>
+				<div class="col-md-12">
+					<div class="form-group">
+						<label class="label" for="subject">Subject</label>
+						<input type="text" class="form-control" name="subject" id="subject" placeholder="Subject">
+					</div>
+				</div>
+				<div class="col-md-12">
+					<div class="form-group">
+						<label class="label" for="#">Message</label>
+						<textarea name="message" class="form-control" id="message" cols="30" rows="4" placeholder="Message"></textarea>
+					</div>
+				</div>
+				<div class="col-md-12">
+					<div class="form-group">
+						<input type="submit" value="Send Message" class="btn btn-primary">
+						<div class="submitting"></div>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+	<script src="main.js"></script>
+</body>
+</html>
