@@ -1,8 +1,13 @@
 <?php
-// Turn on error reporting for debugging
-// ini_set('display_errors', 1);
-// ini_set('display_startup_errors', 1);
-// error_reporting(E_ALL);
+
+header('Access-Control-Allow-Origin: *');
+header("Access-Control-Allow-Methods: GET, OPTIONS");
+header("Access-Control-Allow-Headers: Content-Type");
+
+
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
 
 // These files should be in a PHPMailer directory in the same folder as this script
 use PHPMailer\PHPMailer\PHPMailer;
@@ -37,28 +42,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     $mail = new PHPMailer(true);
+    $mail->SMTPDebug = 2;  // Показывает детали подключения
+    $mail->Debugoutput = function($str, $level) {
+        error_log("SMTP Debug: $str");
+    };
+
 
     try {
-        // IMPORTANT: Server settings for GMAIL
-        // You MUST create an "App Password" for your Google account for this to work.
-        // 1. Go to your Google Account -> Security.
-        // 2. Enable 2-Step Verification.
-        // 3. Go to "App passwords", create a new one for "Mail" on "Other", and use the generated password below.
+        // IMPORTANT: Server settings for YANDEX
+        // You may need to create an "App Password" for your Yandex account for this to work, especially if you have 2-Step Verification enabled.
+        // 1. Go to your Yandex Account security settings: https://passport.yandex.ru/security
+        // 2. Go to "App passwords", create a new one, and give it a name (e.g., "Website Contact Form").
+        // 3. Use the generated password in the 'Password' field below.
         $mail->isSMTP();
-        $mail->Host       = 'smtp.gmail.com'; // Gmail SMTP server
+        $mail->Host       = 'smtp.yandex.ru'; // Yandex SMTP server
         $mail->SMTPAuth   = true;
-        $mail->Username   = 'YOUR_GMAIL_ADDRESS@gmail.com'; // Your full Gmail address
-        $mail->Password   = 'YOUR_GMAIL_APP_PASSWORD'; // The 16-character App Password
-        $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS; // Enable SSL encryption
-        $mail->Port       = 465; // TCP port to connect to for SSL
+        $mail->Username   = 'address'; // Your full Yandex address
+        $mail->Password   = 'Password'; // The App Password you generated
+        // $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS; // Enable SSL encryption
+        // $mail->Port       = 465; // TCP port to connect to for SSL
+        // $mail->SMTPSecure = 'ssl';
+        // $mail->Port       = 465;
+        $mail->SMTPSecure = 'tls';
+        $mail->Port       = 587;
+
 
         // --- For debugging SMTP issues ---
         // $mail->SMTPDebug = SMTP::DEBUG_SERVER; 
         // ---------------------------------
 
         // Recipients
-        $mail->setFrom('YOUR_GMAIL_ADDRESS@gmail.com', 'Contact Form'); // This MUST be the same as your sending email
-        $mail->addAddress('YOUR_RECIPIENT_EMAIL@example.com', 'Your Name'); // The email address where you want to receive messages
+        $mail->setFrom('email', 'Contact Form'); // This MUST be the same as your sending email
+        $mail->addAddress('email', 'Your Name'); // The email address where you want to receive messages
         $mail->addReplyTo($email, $name); // Set the reply-to to the person who filled the form
 
         // Content
@@ -84,12 +99,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $mail->send();
         $response['success'] = true;
         $response['message'] = 'Message has been sent successfully!';
+        
+        // Автоответ посетителю
+        $mail->clearAddresses();
+        $mail->addAddress($email, $name);
+        $mail->Subject = 'Спасибо за ваше сообщение!';
+        $mail->Body = "<p>Здравствуйте, $name!</p><p>Мы получили ваше сообщение и скоро ответим.</p>";
+        $mail->send();
 
     } catch (Exception $e) {
         // Don't expose detailed error messages to the client for security.
         // You can log them to a file instead.
         // error_log("Mailer Error: " . $mail->ErrorInfo);
-        $response['message'] = 'Message could not be sent. Please try again later.';
+        // $response['message'] = 'Message could not be sent. Please try again later.';
+        $response['message'] = 'Error: ' . $mail->ErrorInfo;
+    error_log("PHPMailer Error: " . $mail->ErrorInfo);
     }
 
 } else {
